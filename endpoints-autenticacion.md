@@ -1,0 +1,227 @@
+# Servicios de autenticación
+
+## Creacion de Usuario cliente:
+*  **Endpoint:** api/cliente
+*  **Requiere Token:** No
+*  **Method:** POST
+*  **Párametros:**
+
+Los campos para crear un cliente en la plataforma son:
+
+```
+    {
+        "genero": null, // es 0 para femenino y 1 para masculino
+        "telefono": "",
+        "fk_user": {
+            "email": "",
+            "username": "",
+            "first_name": "",
+            "last_name": "",
+            "password": ""
+        }
+    }
+```
+
+Sí todos lo valores son correctos envia la siguiente respuesta:
+
+*  **HTTP 201 Created**
+
+En caso contrario responde los siguientes errores:
+
+```
+{
+    "username": [
+        "A user with that username already exists."
+    ],
+    "password": [
+        "This field may not be blank."
+    ],
+    "email": [
+        "There is already a user with this email email@email.com"
+    ]
+}
+```
+
+## Inicio de sesión u obtención del token:
+
+*  **Endpoint:** api/auth/token/login
+*  **Requiere Token:** No
+*  **Method:** POST
+*  **Párametros: Si**
+
+Los campos que son obligatorio para crear u obtener el Token son:
+
+```
+    {
+        "username": "",
+        "password": ""
+    }
+```
+
+Sí las credenciales son correctas, emite el token de la siguiente manera:
+
+ejemplo:
+
+*  **HTTP 200 OK**
+
+```
+    {
+        "auth_token": "a65bd4ae1da4297a85c1cc25e568d360167c8fcf",
+        "user": {
+            "username": "admin",
+            "groups": [
+                {
+                    "id": 1,
+                    "name": "Admin",
+                    "permissions": []
+                }
+            ]
+        }
+    }
+```
+
+En caso contrario emite el siguiente mensaje:
+
+*  **HTTP 400 Bad Request**
+
+```
+    {
+        "non_field_errors": [
+          "Unable to log in with provided credentials."
+        ],
+    }
+```
+
+## Cierre de sesión y borrado del token:
+
+*  **Endpoint:** api/auth/token/logout
+*  **Requiere Token:** Si
+*  **Method:** POST
+*  **Header:**
+
+**Content-Type: application/json**
+**Authorization: Token <api-token>**
+
+*  **Párametros: NO**
+
+En caso de que el token sea valido envia la siguiente respuesta
+
+*  **HTTP 204 No Content**  y se destruye el token
+
+En caso contrario si obtiene la siguiente respuesta 
+
+*  **401 Unauthorized**
+
+```
+    {
+        "detail": "Invalid token."
+    }
+```
+
+## Recuperar cuenta o restaurar contraseña:
+
+*  **Endpoint:** api/auth/users/reset_password/
+*  **Requiere Token:** No
+*  **Method:** POST
+*  **Header:**
+
+**Content-Type: application/json**
+
+*  **Párametros: SI**
+
+```
+    {
+        "email": "cuenta@cuenta.com"
+    }
+```
+En caso de que el email sea valido envia la siguiente respuesta
+* **HTTP 204 No Content**
+
+El cual enviare un email a el usuario, donde debe seguir los pasos.
+
+En caso contrario, si el email que se introduce no se encuentra registrado responde:
+*  **HTTP 400 Bad Request**
+
+```
+{
+    "email": [
+        "Este email no se encuentra asociado a ninguna cuenta"
+    ]
+}
+```
+
+Y en caso de que se introduzca un email donde el formato no coincida, responde:
+*  **HTTP 400 Bad Request**
+
+```
+{
+    "email": [
+        "Introduzca una dirección de correo electrónico válida."
+    ]
+}
+```
+
+## Confirmar recuperacion de cuenta:
+*  **Endpoint:** /api/auth/users/reset_password_confirm/
+*  **Requiere Token:** No
+*  **Method:** POST
+*  **Header:**
+
+**Content-Type: application/json**
+
+*  **Párametros: SI**
+
+Los parametros son los siguientes:
+
+```
+    {
+        "uid": "",
+        "token": "",
+        "new_password": ""
+    }
+```
+Donde uid es la primera parte de la cadena enviada en el correo 
+ejemplo: /MQ/
+y el token es la cadena final enviada al correo:
+ejemplo: 5a6-69f2d0031ce9357b7cdb
+new_password: es el nuevo valor que tendra la contraseña del usuario
+
+Por lo tanto si se envia con exito los paramtros se obtiene la siguiente respuesta:
+*  **HTTP 204 No Content**
+
+
+En caso contrario puede se pueden obtener las siguientes repuestas:
+para el uid ivalido se obtiene:
+*  **HTTP 400 Bad Request**
+
+```
+    {
+        "uid": [
+            "Invalid user id or user doesn't exist."
+        ]
+    }
+```
+
+para el token ivalido o vencido se obtiene:
+*  **HTTP 400 Bad Request**
+
+```
+    {
+        "token": [
+            "Invalid token for given user."
+        ]
+    }
+```
+
+para una contraseña incorrecta se puede obtener:
+*  **HTTP 400 Bad Request**
+
+```
+    {
+        "new_password": [
+            "Esta contraseña es demasiado corta. Debe contener al menos 8 caracteres.",
+            "Esta contraseña es demasiado común.",
+            "Esta contraseña es completamente numérica."
+        ]
+    }
+```

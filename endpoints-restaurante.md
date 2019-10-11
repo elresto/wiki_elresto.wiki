@@ -61,7 +61,7 @@ Si no se envia un restaurante responde el siguiente error:
 ```
 
 
-## Listar grupo de menú del restaurant:
+## Listar grupo de categorías del restaurant:
 
 *  **Endpoint:** api/menu-group/?rest={pk}
 *  **Requiere Token:** Si

@@ -42,6 +42,35 @@ En caso contrario responde los siguientes errores:
 }
 ```
 
+## Actualizar datos del Usuario cliente:
+*  **Endpoint:** api/cliente/actualizar/
+*  **Requiere Token:** Si
+*  **Method:** PUT
+*  **Párametros:**
+
+Estos son los parametros que puede actualizar
+```
+    {
+        "genero": 1, // 0 para femenino 1 para masculino
+        "imagen": null, // debe enviar la data como un multiform 
+        "telefono": "042686333"
+    }
+```
+Si lo datos son correctos responde:
+*  **HTTP 200 OK**
+
+y el objeto actualizado:
+ejemplo
+
+```
+    {
+        "id": 1,
+        "genero": 1,
+        "imagen": null,
+        "telefono": "042686333"
+    }
+```
+
 ## Inicio de sesión u obtención del token:
 
 *  **Endpoint:** api/auth/token/login

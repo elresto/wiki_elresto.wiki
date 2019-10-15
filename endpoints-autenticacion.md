@@ -42,6 +42,35 @@ En caso contrario responde los siguientes errores:
 }
 ```
 
+## Detalles del Usuario cliente:
+*  **Endpoint:** api/cliente/detalles/
+*  **Requiere Token:** Si
+*  **Method:** GET
+*  **Párametros:**
+
+Si el usuario posee registro responde:
+
+*  **HTTP 200 OK**
+
+```
+    {
+        "id": 1,
+        "genero": 1,
+        "imagen": null,
+        "telefono": "0456317899"
+    }
+```
+
+En caso contrario responde:
+
+* **404 Not Found**
+
+```
+    {
+
+    }
+```
+
 ## Actualizar datos del Usuario cliente:
 *  **Endpoint:** api/cliente/actualizar/
 *  **Requiere Token:** Si

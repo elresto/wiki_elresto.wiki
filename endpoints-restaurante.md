@@ -133,10 +133,10 @@ responde:
 
 Parametros que se usan para el filtrado son:
 
-"sit": Filtra por el menu del sit
-"menu_group": Filtra el resultado por la categoria 
-"menu_group__menu": Filtra el resultado por el menu
-"menu_group__menu__restaurant": Filtra el resutlado por el restaurante
+* "sit": Filtra por el menu del sit
+* "menu_group": Filtra el resultado por la categoria 
+* "menu_group__menu": Filtra el resultado por el menu
+* "menu_group__menu__restaurant": Filtra el resutlado por el restaurante
 
 Para el caso del usuario cliente, se debe enviar al menos el parametro "sit" para localizar la busqueda a un menu especifico del "sit", esto hara que se listen los platos asociados al menu para ese sit.
 

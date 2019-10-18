@@ -42,6 +42,40 @@ En caso contrario responde los siguientes errores:
 }
 ```
 
+## Detalles del Usuario cliente:
+*  **Endpoint:** api/cliente/detalles/
+*  **Requiere Token:** Si
+*  **Method:** GET
+*  **Párametros:**
+
+Si el usuario posee registro responde:
+
+*  **HTTP 200 OK**
+
+```
+{
+    "genero": 1,
+    "imagen": null,
+    "telefono": "0456317899",
+    "fk_user": {
+        "email": "",
+        "username": "",
+        "first_name": "",
+        "last_name": ""
+    }
+}
+```
+
+En caso contrario responde:
+
+* **404 Not Found**
+
+```
+    {
+
+    }
+```
+
 ## Actualizar datos del Usuario cliente:
 *  **Endpoint:** api/cliente/actualizar/
 *  **Requiere Token:** Si
@@ -51,9 +85,14 @@ En caso contrario responde los siguientes errores:
 Estos son los parametros que puede actualizar
 ```
     {
-        "genero": 1, // 0 para femenino 1 para masculino
-        "imagen": null, // debe enviar la data como un multiform 
-        "telefono": "042686333"
+        "genero": 1,
+        "telefono": "454545",
+        "imagen": null,
+        "fk_user":{
+            "email": "usuario@usuario.com",
+            "first_name": "Prueba",
+            "last_name": "Actualizada"
+            }
     }
 ```
 Si lo datos son correctos responde:
@@ -64,11 +103,16 @@ ejemplo
 
 ```
     {
-        "id": 1,
         "genero": 1,
+        "telefono": "454545",
         "imagen": null,
-        "telefono": "042686333"
-    }
+        "fk_user":{
+            "email": "usuario@usuario.com",
+            "username": "nombre_usuario",
+            "first_name": "Prueba",
+            "last_name": "Actualizada"
+            }
+}
 ```
 
 ## Inicio de sesión u obtención del token:

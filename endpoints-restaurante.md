@@ -204,7 +204,7 @@ responde:
 
 ## Listar los platos del menu:
 
-*  **Endpoint:** api/dish/?menu_group__menu__restaurant={resto_id}
+*  **Endpoint:** api/dish/?sit={pk}
 *  **Requiere Token:** Si
 *  **Method:** GET
 *  **Header:**
@@ -214,15 +214,14 @@ responde:
 
 *  **Párametros: Si**
 
-Lista todos los platos del usuario Restaurante que este autenticado, si el usuario desea realizar una busqueda mas profunda puede filtrar de la siguiente manera: 
-
 Parametros que se usan para el filtrado son:
 
+"sit": Filtra por el menu del sit
 "menu_group": Filtra el resultado por la categoria 
 "menu_group__menu": Filtra el resultado por el menu
 "menu_group__menu__restaurant": Filtra el resutlado por el restaurante
 
-Para el caso del usuario cliente, se debe enviar al menos el parametro "menu_group__menu__restaurant" para localizar la busqueda a un restaurante especifico, esto hara que se listen los platos de ese restaurante.
+Para el caso del usuario cliente, se debe enviar al menos el parametro "sit" para localizar la busqueda a un menu especifico del "sit", esto hara que se listen los platos asociados al menu para ese sit.
 
 Estos parametros deben enviarse por GET desde la url de la siguiente manera;
 
@@ -233,13 +232,17 @@ ejemplos:
 Si se desea filtrar una por un parametro
 
 ```
+localhost:8000/api/dish/?sit=1
+```
+
+```
 localhost:8000/api/dish/?menu_group=1
 ```
 
 Si se desea filtrar por varios parametros
 
 ```
-localhost:8000/api/dish/?menu_group=1&menu_group__menu=2&menu_group__menu__restaurant=2
+localhost:8000/api/dish/?sit=1&menu_group=1&menu_group__menu=2&menu_group__menu__restaurant=2
 ```
 
 ## Crear ordenes:

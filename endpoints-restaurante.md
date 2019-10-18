@@ -275,3 +275,54 @@ Si la orden se encuentra cerrada o rechazada, responde:
         "detail": "No puede solicitar a un mozo, la orden ya se encuentra rechaza o la mesa ya se cerro."
     }
 ```
+
+
+## Cancelar orden:
+
+*  **Endpoint:** /api/ordenes/{pk}/cancelar-orden/
+*  **Requiere Token:** Si
+*  **Method:** PUT
+*  **Header:**
+
+*  **Párametros: Solo el del identificado de la orden {pk}**
+
+La orden se cancela solo cuando no ha sido aceptada por el restaurante.
+
+*  **HTTP 200 OK**
+
+```
+    {
+        "status": "Fue cambiado el status de la orden se rechazo o cancelo por parte del cliente"
+    }
+```
+
+
+Si la orden fue cancelada y se vuelve a realizar la peticion, responde:
+
+*  **HTTP 401 Forbidden**
+
+```
+    {
+        "detail": "La orden ya fue cancelada"
+    }
+```
+
+Si la orden fue aceptada por el restaurante y quiere cancelar, responde:
+
+*  **HTTP 401 Forbidden**
+
+```
+    {
+        "detail": "La orden no se puede cancelar ya fue aceptada por el restaurante."
+    }
+```
+
+Si es un usuario distinto al que genero la orden, responde:
+
+*  **HTTP 401 Forbidden**
+
+```
+    {
+        "detail": "Disculpe usted no realizo esta orden."
+    }
+```

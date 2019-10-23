@@ -17,7 +17,7 @@ Con esos dos parametros se pueden consultar los siguientes servicios como usuari
 
 *  **Párametros: Si, solo el de la url {sit_id}**
 
-Si el objeto existe se obtiene la siguite respuesta:
+Si el objeto existe se obtiene la siguiente respuesta:
 *  **HTTP 200 OK**
 
 ejemplo:
@@ -39,9 +39,9 @@ en caso de que el objeto no exista responde:
     }
 ```
 
-## Listar menú del restaurant:
+## Listar grupo de categorías:
 
-*  **Endpoint:** api/menu/?restaurant={resto_id}
+*  **Endpoint:** api/menu-group/
 *  **Requiere Token:** Si
 *  **Method:** GET
 *  **Header:**
@@ -51,91 +51,12 @@ en caso de que el objeto no exista responde:
 
 *  **Párametros: Si**
 
+Parametros que se usan para el filtrado son:
 
-Responde la lista de menus que se encuentra asociados al restaurante
+"menu": Filtra por el menu
+"name": Filtra el nombre la categoria
 
-*  **HTTP 200 OK**
-
-ejemplo:
-
-```
-    {
-        "id": 1,
-        "name": "prueba",
-        "table_service": "1.00",
-        "restaurant": 3
-        },
-          {
-        "id": 2,
-        "name": "prueba",
-        "table_service": "1.00",
-        "restaurant": 3
-        },
-          {
-        "id": 3,
-        "name": "menu nuevo",
-        "table_service": "0.32",
-        "restaurant": 3
-    }
-```
-
-Si el restaurante no se encuentra en la lista de restaurante asociados al usuario responde el siguiente error:
-
-*  **403 Forbidden**
-
-```
-    {
-        "detail": "Este usuario no pertenece al restaurant"
-    }
-```
-
-Si no se envia un restaurante responde el siguiente error:
-
-*  **403 Forbidden**
-
-```
-    {
-        "detail": "No se pueden listar los menu no selecciono un restaurant"
-    }
-```
-
-Puede hacer una busqueda filtrando el resultado pasando el siguiente parametro {id} donde id, es el identificador del menu:
-ejemplo:
-
-```
-    api/menu/?restaurant=1&id=1
-```
-responde:
-```
-    {
-        "count": 1,
-        "next": null,
-        "previous": null,
-        "results":[
-            {
-              "id": 1,
-              "name": "prueba",
-              "table_service": "1.00",
-              "restaurant": 1
-            }
-        ]
-}
-```
-
-## Listar grupo de categorías del restaurant:
-
-*  **Endpoint:** api/menu-group/?rest={resto_id}
-*  **Requiere Token:** Si
-*  **Method:** GET
-*  **Header:**
-
-**Content-Type: application/json**
-**Authorization: Token <api-token>**
-
-*  **Párametros: Si**
-
-
-Responde la lista de menus que se encuentra asociados al restaurante
+Responde la lista de categorias (grupo de menu) que se encuentra asociados al menu
 
 *  **HTTP 200 OK**
 
@@ -158,31 +79,11 @@ ejemplo:
     }
 ```
 
-Si el restaurante no se encuentra en la lista de restaurante asociados al usuario responde el siguiente error:
-
-*  **403 Forbidden**
-
-```
-    {
-        "detail": "Este usuario no pertenece al restaurant"
-    }
-```
-
-Si no se envia un restaurante responde el siguiente error:
-
-*  **403 Forbidden**
-
-```
-    {
-        "detail": "No se pueden listar los sub-menu, no seleccionó un restaurant"
-    }
-```
-
 Puede Hacer un filtrado por el parametro {menu} de la siguiente manera:
 ejemplo:
 
 ```
-    api/menu/?rest=1&menu=1
+    api/menu/?menu=1
 ```
 responde:
 ```
@@ -197,14 +98,21 @@ responde:
               "menu": 1,
               "sub_category": None,
               "order": 4
+            },
+            {
+                "id": 4,
+                "name": "bebidas calientes",
+                "menu": 1,
+                "sub_category": None,
+                "order": 5
             }
         ]
 }
 ```
 
-## Listar los platos del menu:
+## Listar los platos:
 
-*  **Endpoint:** api/dish/?sit={pk}
+*  **Endpoint:** api/dish/
 *  **Requiere Token:** Si
 *  **Method:** GET
 *  **Header:**
@@ -216,10 +124,10 @@ responde:
 
 Parametros que se usan para el filtrado son:
 
-"sit": Filtra por el menu del sit
-"menu_group": Filtra el resultado por la categoria 
-"menu_group__menu": Filtra el resultado por el menu
-"menu_group__menu__restaurant": Filtra el resutlado por el restaurante
+* "sit": Filtra por el menu del sit
+* "menu_group": Filtra el resultado por la categoria 
+* "menu_group__menu": Filtra el resultado por el menu
+* "menu_group__menu__restaurant": Filtra el resutlado por el restaurante
 
 Para el caso del usuario cliente, se debe enviar al menos el parametro "sit" para localizar la busqueda a un menu especifico del "sit", esto hara que se listen los platos asociados al menu para ese sit.
 
@@ -418,5 +326,56 @@ Si la orden se encuentra cerrada o rechazada, responde:
 ```
     {
         "detail": "No puede solicitar a un mozo, la orden ya se encuentra rechaza o la mesa ya se cerro."
+    }
+```
+
+
+## Cancelar orden:
+
+*  **Endpoint:** /api/ordenes/{pk}/cancelar-orden/
+*  **Requiere Token:** Si
+*  **Method:** PUT
+*  **Header:**
+
+*  **Párametros: Solo el del identificado de la orden {pk}**
+
+La orden se cancela solo cuando no ha sido aceptada por el restaurante.
+
+*  **HTTP 200 OK**
+
+```
+    {
+        "status": "Fue cambiado el status de la orden se rechazo o cancelo por parte del cliente"
+    }
+```
+
+
+Si la orden fue cancelada y se vuelve a realizar la peticion, responde:
+
+*  **HTTP 401 Forbidden**
+
+```
+    {
+        "detail": "La orden ya fue cancelada"
+    }
+```
+
+Si la orden fue aceptada por el restaurante y quiere cancelar, responde:
+
+*  **HTTP 401 Forbidden**
+
+```
+    {
+        "detail": "La orden no se puede cancelar ya fue aceptada por el restaurante."
+    }
+```
+
+Si es un usuario distinto al que genero la orden, responde:
+
+*  **HTTP 401 Forbidden**
+
+```
+    {
+        "detail": "Disculpe usted no realizo esta orden."
     }
 ```

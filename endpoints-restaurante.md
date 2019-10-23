@@ -308,6 +308,59 @@ Si el puesto esta ocupado, envia la siguiente respuesta:
     }
 ```
 
+## Listar orden por asiento:
+
+*  **Endpoint:** api/ordenes/?fk_sit={pk}
+*  **Requiere Token:** Si
+*  **Method:** GET
+*  **Header:**
+
+*  **Párametros: Si**
+
+Parametro que se usan para el filtrado son:
+
+"fk_sit": Filtra por el menu del sit
+
+Para el caso del usuario cliente, se debe enviar al menos el parametro "fk_sit" para localizar la busqueda a un menu especifico del "fk_sit", esto hara que se listen las ordenes asociadas al usuario logeado y a la silla o mesa donde se realizo la orden.
+
+ejemplos:
+
+Si se desea filtrar una por un parametro
+
+```
+localhost:8000/api/dish/?fk_sit=1
+```
+responde:
+*  **HTTP 200 OK**
+
+Y la orden que solicito el usuario si no ha sido rechazado o cancelada
+
+```
+    [
+        {
+            "id": 1,
+            "soft_delete": false,
+            "status": "2",
+            "quantity": 1,
+            "extra_commentary": "Sin tomates",
+            "fk_sit": 1,
+            "fk_dish": 10,
+            "fk_user_client": 1
+        },
+        {
+            "id": 2,
+            "soft_delete": false,
+            "status": "2",
+            "quantity": 1,
+            "extra_commentary": "Con queso",
+            "fk_sit": 1,
+            "fk_dish": 12,
+            "fk_user_client": 1
+        }
+    ]
+```
+
+
 ## Solicitar Mozo:
 
 *  **Endpoint:** api/llamar-mozo/{pk}/

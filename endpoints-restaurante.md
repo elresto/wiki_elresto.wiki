@@ -379,3 +379,121 @@ Si es un usuario distinto al que genero la orden, responde:
         "detail": "Disculpe usted no realizo esta orden."
     }
 ```
+
+
+## Generar Preferencia de pago sobre una orden:
+
+
+*  **Endpoint:** api/pagar-orden/{pk_orderdish}/
+*  **Requiere Token:** Si
+*  **Method:** GET
+*  **Header:**
+
+
+Si el usuario cliente es el que genero la orden se crea la preferencia de pago en mercado pago responde lo siguiente:
+
+*  **HTTP 200 OK**
+
+ejemplo:
+```
+    {
+        "detail": "Se creo el checkout para realizar elpago puede ingresar en la siguiente direccion",
+        "init_point": "https://www.mercadopago.com.ar/checkout/v1/redirect?pref_id=476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8",
+        "url_modo_prueba": "https://sandbox.mercadopago.com.ar/checkout/v1/redirect?pref_id=476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8",
+        "id_preferences": "476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8"
+    }
+```
+
+Si se quiere generar una preferencia de pago que ya existe, genera la siguiente respuesta:
+
+*  **HTTP 208 Already Reported**
+
+```
+    {
+        "endpoint": "http://localhost:8000/api/obtener-preferencia-pago/{pk_orderdish}/",
+        "id_preferences": "476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8",
+        "datail": "Ya existe una preferencia de pago para esta orden, puedes consultar el identificador de la preferenciaes: 476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8",
+        "url": "https://api.mercadopago.com/checkout/preferences/476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8/?access_token=TEST-53762141572013-102420-00530277dc925264cfe2dcf6a003226a-476493012"
+    }
+```
+
+Si es un usuario que no genero la orden da la siguiente respuesta: 
+
+* **400 Bad Requestd**
+```
+    {
+        "datail": "El usuario {{objec_user}}, no creo esta orden"
+    }
+```
+
+## Obtener Preferencia de pago sobre una orden:
+
+
+*  **Endpoint:** api/obtener-preferencia-pago/{pk_orderdish}/
+*  **Requiere Token:** Si
+*  **Method:** GET
+*  **Header:**
+
+Si el usuario cliente es el que genero la orden puede obtener la preferencia de pago, responde los siguiente:
+*  **HTTP 200 OK**
+
+ejemplo:
+```
+    {
+        "response":{
+            "expiration_date_from": null,
+            "processing_modes":[],
+            "payment_methods":{"default_installments": null, "default_payment_method_id": null, "installments": null, "excluded_payment_types":[{"id": ""…},
+            "expiration_date_to": null,
+            "expires": false,
+            "id": "476493012-9ecec82d-5e6b-425a-9e4a-dbadeecca8b9",
+            "notification_url": null,
+            "payer":{"email": "", "name": "", "surname": "", "phone":{"number": "",…},
+            "marketplace": "MP-MKT-53762141572013",
+            "external_reference": "",
+            "items":[
+                {"currency_id": "ARS", "quantity": 1, "unit_price": 10, "category_id": "",…}
+            ],
+            "operation_type": "regular_payment",
+            "client_id": "53762141572013",
+            "sandbox_init_point": "https://sandbox.mercadopago.com.ar/checkout/v1/redirect?pref_id=476493012-9ecec82d-5e6b-425a-9e4a-dbadeecca8b9",
+            "collector_id": 476493012,
+            "additional_info": "",
+            "auto_return": "",
+            "metadata":{},
+            "marketplace_fee": 2.25,
+            "shipments":{
+            "receiver_address":{"street_name": "", "floor": "", "apartment": "", "zip_code": "",…}
+            },
+            "date_created": "2019-10-28T10:37:26.921-04:00",
+            "binary_mode": false,
+            "back_urls":{
+                "pending": "http://localhost:8000/pending/",
+                "success": "http://localhost:8000/success/",
+                "failure": "http://localhost:8000/fail/"
+            },
+            "init_point": "https://www.mercadopago.com.ar/checkout/v1/redirect?pref_id=476493012-9ecec82d-5e6b-425a-9e4a-dbadeecca8b9"
+        },
+        "status": 200
+    }
+```
+
+Si es un usuario que no genero la orden da la siguiente respuesta: 
+
+* **400 Bad Requestd**
+
+```
+    {
+        "datail": "El usuario {{objec_user}}, no creo esta orden"
+    }
+```
+
+Y si el usuario desea obtener una orden que no se ha generado obtiene la siguiente respuesta:
+
+* **400 Bad Requestd**
+
+```
+    {
+        "datail": "No se ha generado la orden de pago"
+    }
+```

@@ -339,6 +339,14 @@ Si la orden se encuentra cerrada o rechazada, responde:
 
 *  **Párametros: Solo el del identificado de la orden {pk}**
 
+Opcional se puede enviar el parametro:
+
+```
+    {
+        "extra_commentary": "No me gusto la presentacion del plato"
+    }
+```
+
 La orden se cancela solo cuando no ha sido aceptada por el restaurante.
 
 *  **HTTP 200 OK**

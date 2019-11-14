@@ -186,7 +186,6 @@ Se permite hacer varias ordenes desde a la misma mesa o silla, se debe enviar un
             {
              "fk_sit":1,
              "fk_dish":2,
-             "fk_user_client":1,
              "status":2,
              "quantity":1,
              "extra_commentary": "Sin tomates"
@@ -194,7 +193,6 @@ Se permite hacer varias ordenes desde a la misma mesa o silla, se debe enviar un
             {
              "fk_sit":1,
              "fk_dish":1,
-             "fk_user_client":1,
              "status":2,
              "quantity":1,
              "extra_commentary": "Con queso"

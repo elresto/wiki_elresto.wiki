@@ -505,3 +505,21 @@ Y si el usuario desea obtener una orden que no se ha generado obtiene la siguien
         "datail": "No se ha generado la orden de pago"
     }
 ```
+
+
+# Liberar mesa:
+
+*  **Endpoint:** api/ordenes/{pk_sit}/liberar-mesa/
+*  **Requiere Token:** Si
+*  **Method:** PUT
+*  **Header:**
+
+Se habilita este endpoint temporalmente para librar mesas desde el ususario que creo una orden
+
+Si el usuario fue el que genero la orden retorna la siguiente respuesta:
+
+```
+    {
+        "detail": "Se libero la mesa: {{objec_sit.i_name}}"
+    }
+```

@@ -386,52 +386,52 @@ Si es un usuario distinto al que genero la orden, responde:
     }
 ```
 
-~~
-## Generar Preferencia de pago sobre una orden:
+
+~~## Generar Preferencia de pago sobre una orden:~~
 
 
-*  **Endpoint:** api/pagar-orden/{pk_orderdish}/
-*  **Requiere Token:** Si
-*  **Method:** GET
-*  **Header:**
+~~*  **Endpoint:** api/pagar-orden/{pk_orderdish}/~~
+~~*  **Requiere Token:** Si~~
+~~*  **Method:** GET~~
+~~*  **Header:**~~
 
 
-Si el usuario cliente es el que genero la orden se crea la preferencia de pago en mercado pago responde lo siguiente:
+~~Si el usuario cliente es el que genero la orden se crea la preferencia de pago en mercado pago responde lo siguiente:~~
 
-*  **HTTP 200 OK**
+~~*  **HTTP 200 OK**~~
 
-ejemplo:
+~~ejemplo:~~
+```
+    ~~{~~
+        ~~"detail": "Se creo el checkout para realizar elpago puede ingresar en la siguiente direccion",~~
+        ~~"init_point": "https://www.mercadopago.com.ar/checkout/v1/redirect?pref_id=476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8",~~
+        ~~"url_modo_prueba": "https://sandbox.mercadopago.com.ar/checkout/v1/redirect?pref_id=476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8",~~
+        ~~"id_preferences": "476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8"~~
+    }~~
+```
+
+~~Si se quiere generar una preferencia de pago que ya existe, genera la siguiente respuesta:~~
+
+~~*  **HTTP 208 Already Reported**~~
+
 ```
     {
-        "detail": "Se creo el checkout para realizar elpago puede ingresar en la siguiente direccion",
-        "init_point": "https://www.mercadopago.com.ar/checkout/v1/redirect?pref_id=476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8",
-        "url_modo_prueba": "https://sandbox.mercadopago.com.ar/checkout/v1/redirect?pref_id=476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8",
-        "id_preferences": "476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8"
-    }
+        ~~"endpoint": "http://localhost:8000/api/obtener-preferencia-pago/{pk_orderdish}/",~~
+        ~~"id_preferences": "476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8",~~
+        ~~"datail": "Ya existe una preferencia de pago para esta orden, puedes consultar el identificador de la preferenciaes: 476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8",~~
+        ~~"url": "https://api.mercadopago.com/checkout/preferences/476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8/?access_token=TEST-53762141572013-102420-00530277dc925264cfe2dcf6a003226a-476493012"~~
+    ~~}~~
 ```
 
-Si se quiere generar una preferencia de pago que ya existe, genera la siguiente respuesta:
+~~Si es un usuario que no genero la orden da la siguiente respuesta: ~~
 
-*  **HTTP 208 Already Reported**
-
+~~* **400 Bad Requestd**~~
 ```
-    {
-        "endpoint": "http://localhost:8000/api/obtener-preferencia-pago/{pk_orderdish}/",
-        "id_preferences": "476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8",
-        "datail": "Ya existe una preferencia de pago para esta orden, puedes consultar el identificador de la preferenciaes: 476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8",
-        "url": "https://api.mercadopago.com/checkout/preferences/476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8/?access_token=TEST-53762141572013-102420-00530277dc925264cfe2dcf6a003226a-476493012"
-    }
+~~    {~~
+~~        "datail": "El usuario {{objec_user}}, no creo esta orden"~~
+~~    }~~
 ```
 
-Si es un usuario que no genero la orden da la siguiente respuesta: 
-
-* **400 Bad Requestd**
-```
-    {
-        "datail": "El usuario {{objec_user}}, no creo esta orden"
-    }
-```
-~~
 
 
 ## Crear Preferencia de pago sobre una o N ordenes:

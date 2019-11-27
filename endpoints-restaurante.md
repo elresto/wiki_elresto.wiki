@@ -386,7 +386,7 @@ Si es un usuario distinto al que genero la orden, responde:
     }
 ```
 
-
+~~
 ## Generar Preferencia de pago sobre una orden:
 
 
@@ -430,6 +430,110 @@ Si es un usuario que no genero la orden da la siguiente respuesta:
     {
         "datail": "El usuario {{objec_user}}, no creo esta orden"
     }
+```
+~~
+
+
+## Crear Preferencia de pago sobre una o N ordenes:
+
+*  **Endpoint:** api/pagar-orden/
+*  **Requiere Token:** Si
+*  **Method:** POST
+*  **Header:**
+
+
+Se debe enviar un arreglo como el siguiente para crear el pago de 1 o N ordenes ejemplo:
+
+```
+    { 
+        "payment_orders": [
+            {"pk": 27},
+            {"pk": 28},
+            .,
+            .,
+            .,
+            {"pk": N}
+        ]
+    }
+```
+
+Donde el parametro "payment_orders" es el arreglo que contiene los pk de las ordenes.
+
+Si el usuario cliente es el que genero la orden se crea la preferencia de pago en mercado pago responde lo siguiente:
+
+*  **HTTP 200 OK**
+
+ejemplo:
+```
+    {
+        "detail": "Se creo el checkout para realizar elpago puede ingresar en la siguiente direccion",
+        "init_point": "https://www.mercadopago.com.ar/checkout/v1/redirect?pref_id=476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8",
+        "url_modo_prueba": "https://sandbox.mercadopago.com.ar/checkout/v1/redirect?pref_id=476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8",
+        "id_preferences": "476493012-4420fc57-2b2e-4974-99da-2e2e0cc8aae8"
+    }
+```
+
+Los mensajes de error que puden surgir son los siguientes:
+
+Sí las ordenes que se encuentran en el arreglo pertenecen a diferentes posiciones, responde:
+
+*  **HTTP 401 Forbidden**
+
+```
+    {
+        "detail": "No puedes crear un pago de una orden que se encuentra en otra posición."
+    }
+```
+
+*  **HTTP 401 Forbidden**
+
+Sí las ordenes que se envian pertenecen a distintos clientes:
+
+```
+    {
+        "detail": "No puedes crear un pago de una orden con varios clientes."
+    } 
+```
+
+*  **HTTP 401 Forbidden**
+Sí las ordenes no pertenecen al cliente:
+
+```
+    {
+        "detail": "No puede crear un pago, usted no es el cliente que realizo la orden."
+    } 
+```
+
+Si las ordenes ya tienen una preferencia de pago:
+
+*  **HTTP 401 Forbidden**
+
+```
+    {
+        "detail": "No puede crear un pago de orden con una preferencia ya creada, exiten {count} número de ordenes con preferencias de pago."
+    } 
+```
+
+Si las ordenes se estan procesando por pago en efectivo:
+
+*  **HTTP 401 Forbidden**
+
+```
+    {
+        "detail": "No puede crear un pago de orden con una preferencia ya creada, exiten {count} número de ordenes que se procesaron como pago en efectivo."
+    } 
+
+```
+
+Si no se envia el arreglo con los pk de la orden:
+
+*  **HTTP 400**
+
+```
+    {
+        "detail": "Debe enviar el parametro payment_orders con el arreglo ejemplo: {'payment_orders': ['pk':1, 'pk':2]}"
+    }
+
 ```
 
 ## Obtener Preferencia de pago sobre una orden:

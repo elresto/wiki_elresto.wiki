@@ -625,3 +625,20 @@ Si el usuario fue el que genero la orden retorna la siguiente respuesta:
         "detail": "Se libero la mesa: {{objec_sit.i_name}}"
     }
 ```
+
+## Cerrar mesa:
+
+*  **Endpoint:** /api/sit/{pk_sit}/cerrar-mesa/
+*  **Requiere Token:** Si
+*  **Method:** PUT
+*  **Header:**
+
+
+Si el usuario fue el que ocupo la mesa, retorna la siguiente respuesta:
+
+*  **HTTP 200 OK**
+```
+    {
+        "detail": "Se cerro la mesa S1"
+    }
+```

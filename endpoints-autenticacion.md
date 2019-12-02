@@ -1,9 +1,13 @@
 # Servicios de autenticación
 
 ## Creacion de Usuario cliente:
+
 *  **Endpoint:** api/cliente
+
 *  **Requiere Token:** No
+
 *  **Method:** POST
+
 *  **Párametros:**
 
 Los campos para crear un cliente en la plataforma son:
@@ -43,9 +47,13 @@ En caso contrario responde los siguientes errores:
 ```
 
 ## Detalles del Usuario cliente:
+
 *  **Endpoint:** api/cliente/detalles/
+
 *  **Requiere Token:** Si
+
 *  **Method:** GET
+
 *  **Párametros:**
 
 Si el usuario posee registro responde:
@@ -77,9 +85,13 @@ En caso contrario responde:
 ```
 
 ## Actualizar datos del Usuario cliente:
+
 *  **Endpoint:** api/cliente/actualizar/
+
 *  **Requiere Token:** Si
+
 *  **Method:** PUT
+
 *  **Párametros:**
 
 Estos son los parametros que puede actualizar
@@ -118,8 +130,11 @@ ejemplo
 ## Inicio de sesión u obtención del token:
 
 *  **Endpoint:** api/auth/token/login
+
 *  **Requiere Token:** No
+
 *  **Method:** POST
+
 *  **Párametros: Si**
 
 Los campos que son obligatorio para crear u obtener el Token son:
@@ -168,10 +183,12 @@ En caso contrario emite el siguiente mensaje:
 ## Cierre de sesión y borrado del token:
 
 *  **Endpoint:** api/auth/token/logout
-*  **Requiere Token:** Si
-*  **Method:** POST
-*  **Header:**
 
+*  **Requiere Token:** Si
+
+*  **Method:** POST
+
+*  **Header:**
 **Content-Type: application/json**
 **Authorization: Token <api-token>**
 
@@ -194,10 +211,12 @@ En caso contrario si obtiene la siguiente respuesta
 ## Recuperar cuenta o restaurar contraseña:
 
 *  **Endpoint:** api/auth/users/reset_password/
-*  **Requiere Token:** No
-*  **Method:** POST
-*  **Header:**
 
+*  **Requiere Token:** No
+
+*  **Method:** POST
+
+*  **Header:**
 **Content-Type: application/json**
 
 *  **Párametros: SI**
@@ -236,10 +255,12 @@ Y en caso de que se introduzca un email donde el formato no coincida, responde:
 
 ## Confirmar recuperacion de cuenta:
 *  **Endpoint:** /api/auth/users/reset_password_confirm/
-*  **Requiere Token:** No
-*  **Method:** POST
-*  **Header:**
 
+*  **Requiere Token:** No
+
+*  **Method:** POST
+
+*  **Header:**
 **Content-Type: application/json**
 
 *  **Párametros: SI**

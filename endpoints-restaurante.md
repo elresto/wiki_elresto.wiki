@@ -8,8 +8,11 @@ Con esos dos parametros se pueden consultar los siguientes servicios como usuari
 
 ## Obtener el menu dado una posicion(silla o mesa):
 *  **Endpoint:** api/obtener-menu/{sit_id}/
+
 *  **Requiere Token:** Si
+
 *  **Method:** GET
+
 *  **Header:**
 
 **Content-Type: application/json**
@@ -42,8 +45,11 @@ en caso de que el objeto no exista responde:
 ## Listar grupo de categorías:
 
 *  **Endpoint:** api/menu-group/
+
 *  **Requiere Token:** Si
+
 *  **Method:** GET
+
 *  **Header:**
 
 **Content-Type: application/json**
@@ -113,8 +119,11 @@ responde:
 ## Listar los platos:
 
 *  **Endpoint:** api/dish/
+
 *  **Requiere Token:** Si
+
 *  **Method:** GET
+
 *  **Header:**
 
 **Content-Type: application/json**
@@ -156,8 +165,11 @@ localhost:8000/api/dish/?sit=1&menu_group=1&menu_group__menu=2&menu_group__menu_
 ## Crear ordenes:
 
 *  **Endpoint:** api/ordenes/
+
 *  **Requiere Token:** Si
+
 *  **Method:** POST
+
 *  **Header:**
 
 **Content-Type: application/json**
@@ -217,9 +229,15 @@ Si el puesto esta ocupado, envia la siguiente respuesta:
 ## Listar orden por asiento:
 
 *  **Endpoint:** api/ordenes/?fk_sit={pk}
+
 *  **Requiere Token:** Si
+
 *  **Method:** GET
+
 *  **Header:**
+
+**Content-Type: application/json**
+**Authorization: Token <api-token>**
 
 *  **Párametros: Si**
 
@@ -270,9 +288,15 @@ Y la orden que solicito el usuario si no ha sido rechazado o cancelada
 ## Solicitar Mozo:
 
 *  **Endpoint:** api/llamar-mozo/{pk}/
+
 *  **Requiere Token:** Si
+
 *  **Method:** PUT
+
 *  **Header:**
+
+**Content-Type: application/json**
+**Authorization: Token <api-token>**
 
 *  **Párametros: Solo el del identificado del asiento (mesa o silla) {pk}**
 
@@ -331,9 +355,15 @@ Si la orden se encuentra cerrada o rechazada, responde:
 ## Cancelar orden:
 
 *  **Endpoint:** /api/ordenes/{pk}/cancelar-orden/
+
 *  **Requiere Token:** Si
+
 *  **Method:** PUT
+
 *  **Header:**
+
+**Content-Type: application/json**
+**Authorization: Token <api-token>**
 
 *  **Párametros: Solo el del identificado de la orden {pk}**
 
@@ -437,9 +467,15 @@ Si es un usuario distinto al que genero la orden, responde:
 ## Crear Preferencia de pago sobre una o N ordenes:
 
 *  **Endpoint:** api/pagar-orden/
+
 *  **Requiere Token:** Si
+
 *  **Method:** POST
+
 *  **Header:**
+
+**Content-Type: application/json**
+**Authorization: Token <api-token>**
 
 
 Se debe enviar un arreglo como el siguiente para crear el pago de 1 o N ordenes ejemplo:
@@ -540,9 +576,15 @@ Si no se envia el arreglo con los pk de la orden:
 
 
 *  **Endpoint:** api/obtener-preferencia-pago/{pk_orderdish}/
+
 *  **Requiere Token:** Si
+
 *  **Method:** GET
+
 *  **Header:**
+
+**Content-Type: application/json**
+**Authorization: Token <api-token>**
 
 Si el usuario cliente es el que genero la orden puede obtener la preferencia de pago, responde los siguiente:
 *  **HTTP 200 OK**
@@ -629,9 +671,15 @@ Si el usuario fue el que genero la orden retorna la siguiente respuesta:
 ## Cerrar mesa:
 
 *  **Endpoint:** /api/sit/{pk_sit}/cerrar-mesa/
+
 *  **Requiere Token:** Si
+
 *  **Method:** PUT
+
 *  **Header:**
+
+**Content-Type: application/json**
+**Authorization: Token <api-token>**
 
 
 Si el usuario fue el que ocupo la mesa, retorna la siguiente respuesta:

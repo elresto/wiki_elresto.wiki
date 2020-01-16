@@ -319,3 +319,123 @@ para una contraseña incorrecta se puede obtener:
         ]
     }
 ```
+
+# Autenticación por redes Sociales
+
+## Facebook:
+
+Para lograr vincular la cuenta de la red social de facebook, la plataforma tiene habilitado un endpoint para dicha red social.
+
+*  **Endpoint:** api/login/social/token_user/{provider}
+
+*  **Requiere Token:** No
+
+*  **Method:** POST
+
+*  **Header:**
+**Content-Type: application/json**
+
+*  **Párametros: SI**
+
+Los parametros que recibe son:
+
+Ejemplo:
+
+```
+    {
+      "provider": "facebook",
+      "code": "AQBPBBTjbdnehj51"
+    }
+```
+
+
+Donde code es el parametro que se obtiene al detectar los parametros que responde por url la pagina de autorizacion de facebook.
+
+Los parametros de salida son:
+
+Ejemplo:
+
+```
+    {
+      "username": "nombreusuario",
+      "email": "user@email.com",
+      // other user data
+      "token": "68ded41d89f6a28da050f882998b2ea1decebbe0"
+    }
+```
+
+Se recomienda usar Satellizer en el frontend o en la api mobil si se usa JavaScript para integrar de manera correcta la vinculacion con facebook aca un ejemplo de integracion con facebook:
+
+```
+    <script src="https://cdn.jsdelivr.net/satellizer/0.15.5/satellizer.min.js"></script>
+
+    angular.module('TokenApp', ['satellizer'])
+    .constant('API_URL', 'http://localhost:8000') // la url de la api api
+    .config(function($authProvider) {
+        $authProvider.facebook({
+          url: "api/login/social/token_user/facebook",
+          clientId: 'facebook_key' //Aqui debe agregar el SOCIAL_AUTH_FACEBOOK_KEY que esta definido en el settings de django o el que esta configurado en el servidor
+        });
+    })
+```
+
+
+## Google:
+
+Para lograr vincular la cuenta de la red social de Google, la plataforma tiene habilitado un endpoint para dicha red social.
+
+*  **Endpoint:** api/login/social/token_user/{provider}
+
+*  **Requiere Token:** No
+
+*  **Method:** POST
+
+*  **Header:**
+**Content-Type: application/json**
+
+*  **Párametros: SI**
+
+Los parametros que recibe son:
+
+Ejemplo:
+
+```
+    {
+      "provider": "google-oauth2",
+      "code": "AQBPBBTjbdnehj51"
+    }
+```
+
+
+Donde code es el parametro que se obtiene al detectar los parametros que responde por url la pagina de autorizacion de google.
+
+Los parametros de salida son:
+
+Ejemplo:
+
+```
+    {
+      "username": "nombreusuario",
+      "email": "user@email.com",
+      // other user data
+      "token": "68ded41d89f6a28da050f882998b2ea1decebbe0"
+    }
+```
+
+Se recomienda usar Satellizer en el frontend o en la api mobil si se usa JavaScript para integrar de manera correcta la vinculacion con google aca un ejemplo de integracion con google:
+
+```
+    <script src="https://cdn.jsdelivr.net/satellizer/0.15.5/satellizer.min.js"></script>
+
+    angular.module('TokenApp', ['satellizer'])
+    .constant('API_URL', 'http://localhost:8000') // la url de la api api
+    .config(function($authProvider) {
+        $authProvider.google({
+              url: API_URL + 'api/login/social/token_user/google-oauth2',
+              clientId: 'googleoauth2_key',
+              redirectUri: window.location.origin + '/'
+            });
+    })
+```
+
+Si es necesario tener mayor conocimiento de satellizer, aca se encuentra el enlace al Repositorio [Satellizer](https://github.com/sahat/satellizer)

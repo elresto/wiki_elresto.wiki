@@ -373,7 +373,7 @@ Se recomienda usar Satellizer en el frontend o en la api mobil si se usa JavaScr
     .constant('API_URL', 'http://localhost:8000') // la url de la api api
     .config(function($authProvider) {
         $authProvider.facebook({
-          url: "api/login/social/token_user/facebook",
+          url: API_URL + "api/login/social/token_user/facebook",
           clientId: 'facebook_key' //Aqui debe agregar el SOCIAL_AUTH_FACEBOOK_KEY que esta definido en el settings de django o el que esta configurado en el servidor
         });
     })
@@ -433,7 +433,7 @@ Se recomienda usar Satellizer en el frontend o en la api mobil si se usa JavaScr
         $authProvider.google({
               url: API_URL + 'api/login/social/token_user/google-oauth2',
               clientId: 'googleoauth2_key',
-              redirectUri: window.location.origin + '/'
+              redirectUri: 'https://elresto.com.ar/'   //window.location.origin + '/'
             });
     })
 ```

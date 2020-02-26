@@ -690,3 +690,66 @@ Si el usuario fue el que ocupo la mesa, retorna la siguiente respuesta:
         "detail": "Se cerro la mesa S1"
     }
 ```
+
+## Obtener Informacion del resto:
+
+*  **Endpoint:** api/restaurant-atributes/{pk_resto}/
+
+*  **Requiere Token:** Si
+
+*  **Method:** GET
+
+*  **Header:**
+
+**Content-Type: application/json**
+
+**Authorization: Token <api-token>**
+
+*  **Párametros: Solo es necesario el identificado del resto {pk_resto}**
+
+
+ejemplo: se debe realizar una peticion al endpoint con el pk del resto de la siguiente manera 
+
+```
+localhost:8000/api/restaurant-atributes/1/
+```
+
+Esto retorna la informacion del restaurante solicitado:
+
+*  **HTTP 200 OK**
+```
+    {
+        "id_resto": 1,
+        "fk_user":{
+            "email": "resto@prueba.com",
+            "username": "AdminResto",
+            "first_name": "Romulo",
+            "last_name": "Remo"
+            },
+        "soft_delete": false,
+        "logo": null,
+        "nombre_local": "El mejor sabor",
+        "nro_tarjeta": "",
+        "telefono": "454545",
+        "direccion": "Via principal",
+        "reservas": false,
+        "takeaway": false,
+        "tips": false,
+        "has_waiter": false,
+        "avg_permanence": "0.00",
+        "stop_orders": true,
+        "application_fee": "4.35",
+        "wait_time": 0,
+        "receive_noti": true
+    }
+```
+
+Si no existe el restaurante, reponde de la siguiente manera:
+
+
+*  **HTTP 404 Not Found**
+```
+    {
+        "detail": "No encontrado."
+    }
+```

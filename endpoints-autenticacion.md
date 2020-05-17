@@ -42,7 +42,7 @@ En caso contrario responde los siguientes errores:
         "This password is entirely numeric.",
         "The password is too similar to the username.",
         "The password is too similar to the first name.",
-        "This password is too short. It must contain at least 10 characters.",
+        "This password is too short. It must contain at least 8 characters.",
     ],
     "email": [
         "There is already a user with this email email@email.com"

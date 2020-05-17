@@ -31,7 +31,8 @@ ejemplo:
         "name": "Menu-Prueba",
         "table_service": "0.32",
         "mp_items_id": "476493012-4b9a2ad7-a9d6-4b35-a6e1-c3a5d1a91532",
-        "restaurant": 1
+        "restaurant": 1,
+        "occupied": 0 // ocupado: 1 - no cupado: 0
     }
 ```
 en caso de que el objeto no exista responde:

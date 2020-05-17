@@ -14,7 +14,6 @@ Los campos para crear un cliente en la plataforma son:
 
 ```
     {
-        "genero": null, // es 0 para femenino y 1 para masculino
         "telefono": "",
         "fk_user": {
             "email": "",
@@ -38,7 +37,12 @@ En caso contrario responde los siguientes errores:
         "A user with that username already exists."
     ],
     "password": [
-        "This field may not be blank."
+        "This field may not be blank.",
+        "This password is too common.",
+        "This password is entirely numeric.",
+        "The password is too similar to the username.",
+        "The password is too similar to the first name.",
+        "This password is too short. It must contain at least 10 characters.",
     ],
     "email": [
         "There is already a user with this email email@email.com"
@@ -62,7 +66,6 @@ Si el usuario posee registro responde:
 
 ```
 {
-    "genero": 1,
     "imagen": null,
     "telefono": "0456317899",
     "fk_user": {
@@ -97,7 +100,6 @@ En caso contrario responde:
 Estos son los parametros que puede actualizar
 ```
     {
-        "genero": 1,
         "telefono": "454545",
         "imagen": null,
         "fk_user":{
@@ -115,7 +117,6 @@ ejemplo
 
 ```
     {
-        "genero": 1,
         "telefono": "454545",
         "imagen": null,
         "fk_user":{

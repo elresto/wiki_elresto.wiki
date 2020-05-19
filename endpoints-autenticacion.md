@@ -320,6 +320,47 @@ para una contraseña incorrecta se puede obtener:
         ]
     }
 ```
+## Cambiar Contraseña de Usuario:
+
+*  **Endpoint:** api/auth/users/set_password/
+
+*  **Requiere Token:** Si
+
+*  **Method:** POST
+
+*  **Párametros:**
+
+Los campos para cambiar la contraseña de un usuario son:
+
+```
+    {
+        current_password: 'current1234',
+        new_password:'newpass1234',
+    }
+```
+Por lo tanto si se envia con exito los parametros se obtiene la siguiente respuesta:
+*  **HTTP 204 No Content**
+
+En caso contrario puede se pueden obtener las siguientes repuestas:
+para contraseña actual invalida:
+```
+    {
+        current_password: ["Invalid password."]
+    }
+```
+para nueva contraseña invalida:
+```
+    {
+        new_password: 
+            [
+                "This password is too common.",
+                "This password is entirely numeric.",
+                "The password is too similar to the username.",
+                "The password is too similar to the first name.",
+                "This password is too short. It must contain at least 8 characters.",
+            ]
+    }
+```
 
 # Autenticación por redes Sociales
 

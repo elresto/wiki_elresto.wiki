@@ -226,7 +226,14 @@ Si el puesto esta ocupado, envia la siguiente respuesta:
         "detail": "No se puede realizar la orden, el lugar esta ocupado"
     }
 ```
+Si el puesto tiene una orden de pago pendiente, envia la siguiente respuesta:
 
+*  **HTTP 401 Forbiden**
+```
+    {
+        "detail": "No se puede realizar la orden, antes se deben abonar las ordenes pendientes."
+    }
+```
 ## Listar orden por asiento:
 
 *  **Endpoint:** api/ordenes/?fk_sit={pk}

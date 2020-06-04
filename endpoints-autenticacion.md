@@ -39,16 +39,20 @@ En caso contrario responde los siguientes errores:
                 [
                     'A user with that username already exists.'
                 ],
- 
-            'non_field_errors':
+
+            'password': 
                 [
-                    'There is already a user with this email!',
-                    'This password is too common.',
-                    'This field may not be blank.',
-                    'This password is entirely numeric',
-                    'The password is too similar to the username.',
-                    'The password is too similar to the first name.',
-                    'This password is too short. It must contain at least 8 characters.',
+                    "This field may not be blank.",
+                    "This password is too common.",
+                    "This password is entirely numeric.",
+                    "The password is too similar to the username.",
+                    "The password is too similar to the first name.",
+                    "This password is too short. It must contain at least 8 characters.",
+                ],
+
+            'email':
+                [
+                    "There is already a user with this email!",
                 ]
         }
 }

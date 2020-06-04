@@ -33,20 +33,24 @@ En caso contrario responde los siguientes errores:
 
 ```
 {
-    "username": [
-        "A user with that username already exists."
-    ],
-    "password": [
-        "This field may not be blank.",
-        "This password is too common.",
-        "This password is entirely numeric.",
-        "The password is too similar to the username.",
-        "The password is too similar to the first name.",
-        "This password is too short. It must contain at least 8 characters.",
-    ],
-    "email": [
-        "There is already a user with this email email@email.com"
-    ]
+    'fk_user':
+        {
+            'username':
+                [
+                    'A user with that username already exists.'
+                ],
+ 
+            'non_field_errors':
+                [
+                    'There is already a user with this email!',
+                    'This password is too common.',
+                    'This field may not be blank.',
+                    'This password is entirely numeric',
+                    'The password is too similar to the username.',
+                    'The password is too similar to the first name.',
+                    'This password is too short. It must contain at least 8 characters.',
+                ]
+        }
 }
 ```
 

@@ -658,6 +658,29 @@ Y si el usuario desea obtener una orden que no se ha generado obtiene la siguien
     }
 ```
 
+## Cancelar Preferencia de Pago Mercado Pago:
+
+*  **Endpoint:** /api/pagar-orden/{pk}/cancelar-mercadopago/
+
+*  **Requiere Token:** Si
+
+*  **Method:** POST
+
+*  **Header:**
+
+**Content-Type: application/json**
+**Authorization: Token <api-token>**
+
+*  **Párametros: Solo el del identificado de la orden {pk}**
+
+*  **HTTP 200 OK**
+
+```
+    {
+        "detail": "Se ha cancelado correctamente el pago de la orden {pk}."
+    }
+```
+
 
 # Liberar mesa:
 

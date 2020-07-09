@@ -16,12 +16,8 @@ Los campos para crear un cliente en la plataforma son:
     {
         "nombre_local": "Mi Resto",
         "telefono": "0000000000",
-        "direccion": "Direccion de mi restaurante",
         "fk_user": {
             "email": "miresto@gmail.com",
-            "username": "miresto",
-            "first_name": "Resto",
-            "last_name": "Restaurante",
             "password": '1234comun123',
             "password2": '1234comun123',
         }

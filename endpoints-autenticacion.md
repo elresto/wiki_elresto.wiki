@@ -14,12 +14,9 @@ Los campos para crear un cliente en la plataforma son:
 
 ```
     {
-        "telefono": "",
         "fk_user": {
             "email": "",
-            "username": "",
             "first_name": "",
-            "last_name": "",
             "password": ""
         }
     }

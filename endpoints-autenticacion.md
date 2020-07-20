@@ -425,7 +425,8 @@ Se recomienda usar Satellizer en el frontend o en la api mobil si se usa JavaScr
         });
     })
 ```
-
+* client_id: 2653625911540101
+* secret_key: 9731b367e6afdfcf1f7352d2bb24a135
 
 ## Google:
 
@@ -484,5 +485,8 @@ Se recomienda usar Satellizer en el frontend o en la api mobil si se usa JavaScr
             });
     })
 ```
+
+* googleoauth2_id: 558538329876-k8hk2mg4hnlde4tpnim1v35vqji6gj01.apps.googleusercontent.com
+* googleoauth2_secret: TQK37948KFXEiEXR96gLQssV
 
 Si es necesario tener mayor conocimiento de satellizer, aca se encuentra el enlace al Repositorio [Satellizer](https://github.com/sahat/satellizer)

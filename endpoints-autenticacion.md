@@ -490,3 +490,25 @@ Se recomienda usar Satellizer en el frontend o en la api mobil si se usa JavaScr
 * googleoauth2_secret: TQK37948KFXEiEXR96gLQssV
 
 Si es necesario tener mayor conocimiento de satellizer, aca se encuentra el enlace al Repositorio [Satellizer](https://github.com/sahat/satellizer)
+
+## Verificación de Authenticacion:
+
+*  **Endpoint:** api/token-auth/check-authentication/
+
+*  **Requiere Token:** Si
+
+*  **Method:** POST
+
+*  **Párametros:** NO
+
+Por lo tanto si el usuario se encuentra autenticado se obtiene la siguiente respuesta:
+*  **HTTP 200 OK**
+
+En caso contrario se obtine la siguiente repuesta:
+
+*  **HTTP 401 UNAUTHORIZED**
+```
+    {
+        "detail":"Token invalido."
+    }
+```

@@ -139,6 +139,19 @@ Parametros que se usan para el filtrado son:
 * "menu_group__menu": Filtra el resultado por el menu
 * "menu_group__menu__restaurant": Filtra el resutlado por el restaurante
 
+Parametros que se usan para el paginado son:
+
+* "paginate": Para desactivar la paginacion se envia igual a cero (paginate=0)
+```
+localhost:8000/api/dish/?sit=999&menu_group=338&paginate=0
+```
+* "page": numero de pagina
+* "size": numero de items por pagina
+
+```
+#para recibir los 10 primeros items de la categoria
+localhost:8000/api/dish/?sit=999&menu_group=338&page=1&size=10
+```
 Para el caso del usuario cliente, se debe enviar al menos el parametro "sit" para localizar la busqueda a un menu especifico del "sit", esto hara que se listen los platos asociados al menu para ese sit.
 
 Estos parametros deben enviarse por GET desde la url de la siguiente manera;
